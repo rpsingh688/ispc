@@ -4522,7 +4522,15 @@ llvm::Value *FunctionCallExpr::GetValue(FunctionEmitContext *ctx) const {
                     argVals[i] = lConvertIntrinsicValue(ctx, argVals[i], intrinsicType->getParamType(i));
                 }
             }
-            retVal = ctx->CallInst(callee, ft, argVals, isVoidFunc ? "" : "calltmp");
+            if (callee->getName().starts_with("llvm.masked.load")) {
+                retVal = ctx->CreateMaskedLoad(callee, ft, argVals, isVoidFunc ? "" : "calltmp");
+            }
+            else if (callee->getName().starts_with("llvm.masked.store")) {
+                retVal = ctx->CreateMaskedStore(callee, ft, argVals, isVoidFunc ? "" : "calltmp");
+            }
+            else {
+                retVal = ctx->CallInst(callee, ft, argVals, isVoidFunc ? "" : "calltmp");
+            }
             if (intrinsic != nullptr && retVal != nullptr && !isVoidFunc) {
                 retVal = lConvertIntrinsicValue(ctx, retVal, ft->GetReturnType()->LLVMType(g->ctx));
             }
