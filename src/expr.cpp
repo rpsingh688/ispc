@@ -4524,11 +4524,9 @@ llvm::Value *FunctionCallExpr::GetValue(FunctionEmitContext *ctx) const {
             }
             if (callee->getName().starts_with("llvm.masked.load")) {
                 retVal = ctx->CreateMaskedLoad(callee, ft, argVals, isVoidFunc ? "" : "calltmp");
-            }
-            else if (callee->getName().starts_with("llvm.masked.store")) {
+            } else if (callee->getName().starts_with("llvm.masked.store")) {
                 retVal = ctx->CreateMaskedStore(callee, ft, argVals, isVoidFunc ? "" : "calltmp");
-            }
-            else {
+            } else {
                 retVal = ctx->CallInst(callee, ft, argVals, isVoidFunc ? "" : "calltmp");
             }
             if (intrinsic != nullptr && retVal != nullptr && !isVoidFunc) {

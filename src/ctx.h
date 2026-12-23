@@ -630,7 +630,7 @@ class FunctionEmitContext {
     llvm::Value *LaunchInst(llvm::Value *callee, std::vector<llvm::Value *> &argVals, llvm::Value *launchCount[3],
                             const FunctionType *funcType);
 
-    llvm::Value *CreateMaskedLoad(llvm::Value *func, const FunctionType *funcType, std::vector<llvm::Value *> &args, 
+    llvm::Value *CreateMaskedLoad(llvm::Value *func, const FunctionType *funcType, std::vector<llvm::Value *> &args,
                                   const llvm::Twine &name = "");
 
     llvm::Value *CreateMaskedStore(llvm::Value *func, const FunctionType *funcType, std::vector<llvm::Value *> &args,

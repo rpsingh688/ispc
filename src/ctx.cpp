@@ -4271,12 +4271,11 @@ llvm::Value *FunctionEmitContext::LaunchInst(llvm::Value *callee, std::vector<ll
     return CallInst(flaunch, nullptr, args, "");
 }
 
-llvm::Value *FunctionEmitContext::CreateMaskedLoad(llvm::Value *func, const FunctionType *funcType, std::vector<llvm::Value *> &args, 
-                                                    const llvm::Twine &name)
-{
-    auto* callInst = llvm::dyn_cast<llvm::CallInst>(CallInst(func, funcType, args, name));
-    auto* vecType = llvm::dyn_cast<llvm::VectorType>(callInst->getType());
-    const auto& align = g->target->getDataLayout()->getABITypeAlign(vecType->getScalarType()); 
+llvm::Value *FunctionEmitContext::CreateMaskedLoad(llvm::Value *func, const FunctionType *funcType,
+                                                   std::vector<llvm::Value *> &args, const llvm::Twine &name) {
+    auto *callInst = llvm::dyn_cast<llvm::CallInst>(CallInst(func, funcType, args, name));
+    auto *vecType = llvm::dyn_cast<llvm::VectorType>(callInst->getType());
+    const auto &align = g->target->getDataLayout()->getABITypeAlign(vecType->getScalarType());
 #if ISPC_LLVM_VERSION >= ISPC_LLVM_22_0
     callInst->addParamAttr(0, llvm::Attribute::getWithAlignment(*g->ctx, align));
 #else
@@ -4285,13 +4284,12 @@ llvm::Value *FunctionEmitContext::CreateMaskedLoad(llvm::Value *func, const Func
 #endif
     return callInst;
 }
-    
-llvm::Value *FunctionEmitContext::CreateMaskedStore(llvm::Value *func, const FunctionType *funcType, std::vector<llvm::Value *> &args,
-                                                     const llvm::Twine &name)
-{
-    auto* callInst = llvm::dyn_cast<llvm::CallInst>(CallInst(func, funcType, args, name));
-    auto* vecType = llvm::dyn_cast<llvm::VectorType>(args[0]->getType());
-    const auto& align = g->target->getDataLayout()->getABITypeAlign(vecType->getScalarType());
+
+llvm::Value *FunctionEmitContext::CreateMaskedStore(llvm::Value *func, const FunctionType *funcType,
+                                                    std::vector<llvm::Value *> &args, const llvm::Twine &name) {
+    auto *callInst = llvm::dyn_cast<llvm::CallInst>(CallInst(func, funcType, args, name));
+    auto *vecType = llvm::dyn_cast<llvm::VectorType>(args[0]->getType());
+    const auto &align = g->target->getDataLayout()->getABITypeAlign(vecType->getScalarType());
 #if ISPC_LLVM_VERSION >= ISPC_LLVM_22_0
     callInst->addParamAttr(1, llvm::Attribute::getWithAlignment(*g->ctx, align));
 #else
